@@ -24,12 +24,17 @@ const text = content[lang];
 const siteName = "Fedify Collective";
 const title = page === "home" ? siteName : `${text.title[page]} | ${siteName}`;
 const description = text.description[page];
-const shareImage = new URL("/share-card.png", Astro.site).href;
-const shareImageAlt = {
+const shareImage = new URL(
+  lang === "en" ? "/share-card.png" : `/share-card.${lang}.png`,
+  Astro.site,
+).href;
+const shareImageLogo = {
   en: "Fedify Collective, with its logo of three dinosaurs",
   ko: "Fedify Collective 이름과 공룡 세 마리가 그려진 로고",
   ja: "Fedify Collectiveの名前と、3匹の恐竜を描いたロゴ",
 }[lang];
+const shareImageHeadline = text.description.home.replace(/\(F\/OSS\)|（F\/OSS）/u, "");
+const shareImageAlt = `${shareImageLogo}. ${shareImageHeadline}`;
 const controls = {
   en: { skip: "Skip to content", theme: "Theme", system: "System", light: "Light", dark: "Dark" },
   ko: { skip: "본문으로 건너뛰기", theme: "테마", system: "시스템", light: "밝게", dark: "어둡게" },
