@@ -40,6 +40,12 @@ const controls = {
   ko: { skip: "본문으로 건너뛰기", theme: "테마", system: "시스템", light: "밝게", dark: "어둡게" },
   ja: { skip: "本文へ移動", theme: "テーマ", system: "システム", light: "ライト", dark: "ダーク" },
 }[lang];
+const languageLabel = `${text.languageNavigation} ${lang === "ja" ? `（${text.language}）` : `(${text.language})`}`;
+const shortNavigationLabels: Partial<Record<PageId, string>> = {
+  en: { about: "About", sponsors: "Support" },
+  ko: { contribute: "기여", sponsors: "후원" },
+  ja: { about: "概要" },
+}[lang];
 const locales = { en: "en_US", ko: "ko_KR", ja: "ja_JP" };
 const url = new URL(pagePath(lang, page), Astro.site);
 const structuredData =
@@ -145,14 +151,35 @@ const structuredData =
               .map((id) => (
                 <li>
                   <a href={pagePath(lang, id)} aria-current={id === page ? "page" : undefined}>
-                    {text.title[id]}
+                    {shortNavigationLabels[id] ? (
+                      <>
+                        <span class="nav-label-full">{text.title[id]}</span>
+                        <span class="nav-label-short">{shortNavigationLabels[id]}</span>
+                      </>
+                    ) : (
+                      text.title[id]
+                    )}
                   </a>
                 </li>
               ))}
           </ul>
         </nav>
+        <button
+          class="language-toggle"
+          type="button"
+          aria-label={languageLabel}
+          aria-expanded="false"
+          aria-controls="language-navigation"
+          hidden
+        >
+          {text.language}
+        </button>
         <div class="site-tools">
-          <nav class="language-navigation" aria-label={text.languageNavigation}>
+          <nav
+            id="language-navigation"
+            class="language-navigation"
+            aria-label={text.languageNavigation}
+          >
             <ul>
               {languages.map((language) => (
                 <li>
@@ -206,6 +233,38 @@ const structuredData =
         </div>
       </div>
     </header>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>(".language-toggle");
+      const tools = toggle?.nextElementSibling;
+
+      if (toggle && tools) {
+        toggle.hidden = false;
+        toggle.addEventListener("click", () => {
+          const expanded = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", String(!expanded));
+        });
+        toggle.parentElement?.addEventListener("keydown", (event) => {
+          if (
+            event.key === "Escape" &&
+            toggle.offsetWidth &&
+            toggle.getAttribute("aria-expanded") === "true"
+          ) {
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.focus();
+          }
+        });
+        document.addEventListener("click", (event) => {
+          if (
+            toggle.getAttribute("aria-expanded") === "true" &&
+            event.target instanceof Node &&
+            !toggle.contains(event.target) &&
+            !tools.contains(event.target)
+          ) {
+            toggle.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+    </script>
     <main id="main-content" class="shell" tabindex="-1">
       <slot />
     </main>
