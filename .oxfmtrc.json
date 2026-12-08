@@ -1,0 +1,4 @@
+{
+  "astro": true,
+  "ignorePatterns": ["**/*.md", "**/*.mdx", "mise.lock", "pnpm-lock.yaml"]
+}

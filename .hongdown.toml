@@ -1,0 +1,6 @@
+no_inherit = true
+include = ["*.md", "**/*.md", "*.mdx", "**/*.mdx"]
+exclude = ["AGENTS.md", "CLAUDE.md", "**/dist/**", "**/node_modules/**"]
+
+[heading]
+sentence_case = false

@@ -1,0 +1,67 @@
+min_version = "2026.12.2"
+
+[settings]
+experimental = true
+
+[tools]
+node = "24.23.0"
+pnpm = "12.26.0"
+"aqua:dahlia/hongdown" = "0.5.3"
+jactionlint = "2.7.1"
+
+[deps.pnpm]
+auto = true
+
+[hooks]
+postinstall = '''
+if [ -z "${CI:-}" ] &&
+   [ "$(git rev-parse --show-toplevel 2>/dev/null)" = "$(pwd -P)" ] &&
+   ! git config --get core.hooksPath >/dev/null; then
+  hook_path=$(git rev-parse --git-path hooks/pre-commit)
+  if [ ! -e "$hook_path" ] && [ ! -L "$hook_path" ]; then
+    mise generate git-pre-commit --write --task=check
+  fi
+fi
+'''
+
+[tasks.dev]
+description = "Start the Astro development server"
+run = "pnpm exec astro dev"
+
+[tasks.build]
+description = "Build the static website"
+run = "pnpm exec astro build"
+
+[tasks.preview]
+description = "Preview the static build"
+run = "pnpm exec astro preview"
+
+[tasks.fmt]
+description = "Format project files and Markdown"
+run = [
+  "pnpm exec oxfmt --write",
+  "git ls-files -z --cached --others --exclude-standard -- '*.md' '*.mdx' | xargs -0 hongdown --write --",
+]
+
+[tasks."fmt:check"]
+description = "Check project file and Markdown formatting"
+run = [
+  "pnpm exec oxfmt --check",
+  "git ls-files -z --cached --others --exclude-standard -- '*.md' '*.mdx' | xargs -0 hongdown --check --",
+]
+
+[tasks.lint]
+description = "Lint JavaScript, TypeScript, and Astro templates"
+run = "pnpm exec eslint ."
+
+[tasks."check:types"]
+description = "Check TypeScript and Astro diagnostics"
+run = "pnpm exec astro check"
+
+[tasks."lint:workflows"]
+description = "Lint GitHub Actions workflows"
+run = "jactionlint --shellcheck="
+
+[tasks.check]
+description = "Run all project checks"
+depends = ["fmt:check", "lint", "lint:workflows", "check:types"]
