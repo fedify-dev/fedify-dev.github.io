@@ -24,6 +24,12 @@ const text = content[lang];
 const siteName = "Fedify Collective";
 const title = page === "home" ? siteName : `${text.title[page]} | ${siteName}`;
 const description = text.description[page];
+const shareImage = new URL("/share-card.png", Astro.site).href;
+const shareImageAlt = {
+  en: "Fedify Collective, with its logo of three dinosaurs",
+  ko: "Fedify Collective 이름과 공룡 세 마리가 그려진 로고",
+  ja: "Fedify Collectiveの名前と、3匹の恐竜を描いたロゴ",
+}[lang];
 const controls = {
   en: { skip: "Skip to content", theme: "Theme", system: "System", light: "Light", dark: "Dark" },
   ko: { skip: "본문으로 건너뛰기", theme: "테마", system: "시스템", light: "밝게", dark: "어둡게" },
@@ -87,15 +93,22 @@ const structuredData =
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url.href} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareImageAlt} />
     <meta property="og:locale" content={locales[lang]} />
     {languages
       .filter((language) => language !== lang)
       .map((language) => (
         <meta property="og:locale:alternate" content={locales[language]} />
       ))}
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareImageAlt} />
     {structuredData && (
       <script
         type="application/ld+json"
