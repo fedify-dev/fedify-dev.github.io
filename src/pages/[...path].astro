@@ -1,0 +1,43 @@
+---
+import AboutEn from "../content/en/about.md";
+import AboutKo from "../content/ko/about.md";
+import ConductEn from "../content/en/code-of-conduct.md";
+import ConductKo from "../content/ko/code-of-conduct.md";
+import ContributeEn from "../content/en/contribute.md";
+import ContributeKo from "../content/ko/contribute.md";
+import Home from "../components/Home.astro";
+import Sponsors from "../components/Sponsors.astro";
+import Team from "../components/Team.astro";
+import Page from "../layouts/Page.astro";
+import { content, languages, pages, pagePath, type Language, type PageId } from "../content/site";
+
+export function getStaticPaths() {
+  return languages.flatMap((lang) =>
+    pages.map((page) => ({
+      params: { path: pagePath(lang, page).slice(1, -1) || undefined },
+      props: { lang, page },
+    })),
+  );
+}
+
+interface Props {
+  lang: Language;
+  page: PageId;
+}
+
+const { lang, page } = Astro.props;
+const copy = {
+  about: { en: AboutEn, ko: AboutKo },
+  contribute: { en: ContributeEn, ko: ContributeKo },
+  "code-of-conduct": { en: ConductEn, ko: ConductKo },
+};
+const Article = page in copy ? copy[page as keyof typeof copy][lang] : null;
+---
+
+<Page lang={lang} page={page}>
+  <h1>{content[lang].title[page]}</h1>
+  {page === "home" && <Home lang={lang} />}
+  {page === "team" && <Team lang={lang} />}
+  {page === "sponsors" && <Sponsors lang={lang} />}
+  {Article && <Article />}
+</Page>

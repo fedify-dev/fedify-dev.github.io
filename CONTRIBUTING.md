@@ -40,11 +40,17 @@ Language links should lead to the matching page. Keep canonical URLs,
 `hreflang` entries, and Open Graph metadata in sync with the pages they
 describe. Flag any translations that still need review in the pull request.
 
-Use “Fedify Collective” for the group and “Fedify framework” for the TypeScript
-project. Use “F/OSS” or “free/open source software” when referring to the
-field. Preserve people's preferred names and pronouns. Check primary sources
-for project status, licenses, maintainer roles, and funding. Refer to the
-Sovereign Tech Fund's support as an investment. The
+Use the writing guide for the language you are editing. Each guide covers
+personal names and includes a glossary.
+
+ -  [English writing guide](WRITING.en.md)
+ -  [Korean writing guide](WRITING.ko.md)
+
+Update the glossary and affected text in the same pull request when you
+change a term. Review the other guides when the change affects their terms.
+
+Respect people's stated pronouns. Check primary sources for project status,
+licenses, maintainer roles, and funding. The
 [artwork notes](artwork/README.md) document the logo's license and attribution.
 
 When you change the team or sponsors pages, check the lists in the initial

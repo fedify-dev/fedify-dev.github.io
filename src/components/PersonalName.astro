@@ -1,0 +1,21 @@
+---
+import type { PersonalName } from "../content/projects";
+
+interface Props {
+  name: PersonalName;
+}
+
+const { primary, original } = Astro.props.name;
+---
+
+<span class="personal-name">
+  <span class="personal-name__primary">{primary}</span>
+  {original && (
+    <>
+      {" "}
+      <span class="personal-name__original" lang={original.lang}>
+        {original.text}
+      </span>
+    </>
+  )}
+</span>

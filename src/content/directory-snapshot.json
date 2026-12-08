@@ -1,0 +1,608 @@
+{
+  "contributors": {
+    "fedify": [
+      {
+        "id": 12431,
+        "name": "dahlia",
+        "url": "https://github.com/dahlia"
+      },
+      {
+        "id": 61987505,
+        "name": "2chanhaeng",
+        "url": "https://github.com/2chanhaeng"
+      },
+      {
+        "id": 77471503,
+        "name": "sij411",
+        "url": "https://github.com/sij411"
+      },
+      {
+        "id": 17683473,
+        "name": "dodok8",
+        "url": "https://github.com/dodok8"
+      },
+      {
+        "id": 116997523,
+        "name": "Jae-Hyuk-Jang",
+        "url": "https://github.com/Jae-Hyuk-Jang"
+      },
+      {
+        "id": 26626194,
+        "name": "moreal",
+        "url": "https://github.com/moreal"
+      },
+      {
+        "id": 83855181,
+        "name": "Palcimer",
+        "url": "https://github.com/Palcimer"
+      },
+      {
+        "id": 141299582,
+        "name": "userjmmm",
+        "url": "https://github.com/userjmmm"
+      },
+      {
+        "id": 77558413,
+        "name": "crohasang",
+        "url": "https://github.com/crohasang"
+      },
+      {
+        "id": 52066828,
+        "name": "w8385",
+        "url": "https://github.com/w8385"
+      },
+      {
+        "id": 1830910,
+        "name": "scammo",
+        "url": "https://github.com/scammo"
+      },
+      {
+        "id": 12120034,
+        "name": "nyeong",
+        "url": "https://github.com/nyeong"
+      },
+      {
+        "id": 11853918,
+        "name": "notJoon",
+        "url": "https://github.com/notJoon"
+      },
+      {
+        "id": 68272931,
+        "name": "heeoneie",
+        "url": "https://github.com/heeoneie"
+      },
+      {
+        "id": 52532871,
+        "name": "r-4bb1t",
+        "url": "https://github.com/r-4bb1t"
+      },
+      {
+        "id": 12275514,
+        "name": "dktsudgg",
+        "url": "https://github.com/dktsudgg"
+      },
+      {
+        "id": 2427963,
+        "name": "jaeyeol-yee",
+        "url": "https://github.com/jaeyeol-yee"
+      },
+      {
+        "id": 30289254,
+        "name": "Bananamilk452",
+        "url": "https://github.com/Bananamilk452"
+      },
+      {
+        "id": 30827,
+        "name": "ThisIsMissEm",
+        "url": "https://github.com/ThisIsMissEm"
+      },
+      {
+        "id": 7126454,
+        "name": "lego37yoon",
+        "url": "https://github.com/lego37yoon"
+      },
+      {
+        "id": 108409327,
+        "name": "u-zzn",
+        "url": "https://github.com/u-zzn"
+      },
+      {
+        "id": 3218915,
+        "name": "allouis",
+        "url": "https://github.com/allouis"
+      },
+      {
+        "id": 55968557,
+        "name": "rewrite0w0",
+        "url": "https://github.com/rewrite0w0"
+      },
+      {
+        "id": 2682865,
+        "name": "ellemedit",
+        "url": "https://github.com/ellemedit"
+      },
+      {
+        "id": 29011440,
+        "name": "SJang1",
+        "url": "https://github.com/SJang1"
+      },
+      {
+        "id": 60085941,
+        "name": "rudeh1253",
+        "url": "https://github.com/rudeh1253"
+      },
+      {
+        "id": 53127288,
+        "name": "frodi-karlsson",
+        "url": "https://github.com/frodi-karlsson"
+      },
+      {
+        "id": 20782897,
+        "name": "Lumia1108",
+        "url": "https://github.com/Lumia1108"
+      },
+      {
+        "id": 202721995,
+        "name": "seongmin36",
+        "url": "https://github.com/seongmin36"
+      },
+      {
+        "id": 169635444,
+        "name": "yerpark",
+        "url": "https://github.com/yerpark"
+      },
+      {
+        "id": 68762426,
+        "name": "nyanrus",
+        "url": "https://github.com/nyanrus"
+      },
+      {
+        "id": 129494557,
+        "name": "m2nsp",
+        "url": "https://github.com/m2nsp"
+      },
+      {
+        "id": 61589814,
+        "name": "Heesunni",
+        "url": "https://github.com/Heesunni"
+      },
+      {
+        "id": 991592,
+        "name": "mike182uk",
+        "url": "https://github.com/mike182uk"
+      },
+      {
+        "id": 44942700,
+        "name": "junghoon-vans",
+        "url": "https://github.com/junghoon-vans"
+      },
+      {
+        "id": 14120445,
+        "name": "BeiyanYunyi",
+        "url": "https://github.com/BeiyanYunyi"
+      },
+      {
+        "id": 68317788,
+        "name": "SongHanseo",
+        "url": "https://github.com/SongHanseo"
+      },
+      {
+        "id": 93631841,
+        "name": "co2plant",
+        "url": "https://github.com/co2plant"
+      },
+      {
+        "id": 84858773,
+        "name": "limkhl",
+        "url": "https://github.com/limkhl"
+      },
+      {
+        "id": 8201350,
+        "name": "robin-maki",
+        "url": "https://github.com/robin-maki"
+      },
+      {
+        "id": 71657609,
+        "name": "beberiche",
+        "url": "https://github.com/beberiche"
+      },
+      {
+        "id": 115769951,
+        "name": "OKSUchun",
+        "url": "https://github.com/OKSUchun"
+      },
+      {
+        "id": 11706717,
+        "name": "storycraft",
+        "url": "https://github.com/storycraft"
+      },
+      {
+        "id": 146878715,
+        "name": "ooheunda",
+        "url": "https://github.com/ooheunda"
+      },
+      {
+        "id": 72492122,
+        "name": "ojspp41",
+        "url": "https://github.com/ojspp41"
+      },
+      {
+        "id": 45380903,
+        "name": "tysoncung",
+        "url": "https://github.com/tysoncung"
+      },
+      {
+        "id": 5177465,
+        "name": "randy5235",
+        "url": "https://github.com/randy5235"
+      },
+      {
+        "id": 8155259,
+        "name": "XiNiHa",
+        "url": "https://github.com/XiNiHa"
+      },
+      {
+        "id": 6770,
+        "name": "evanp",
+        "url": "https://github.com/evanp"
+      },
+      {
+        "id": 144293896,
+        "name": "JeongHeonK",
+        "url": "https://github.com/JeongHeonK"
+      },
+      {
+        "id": 9283638,
+        "name": "vardaasen",
+        "url": "https://github.com/vardaasen"
+      },
+      {
+        "id": 85143235,
+        "name": "notlakshitha",
+        "url": "https://github.com/notlakshitha"
+      },
+      {
+        "id": 96415630,
+        "name": "nahowo",
+        "url": "https://github.com/nahowo"
+      },
+      {
+        "id": 7449720,
+        "name": "mrkvon",
+        "url": "https://github.com/mrkvon"
+      },
+      {
+        "id": 110476652,
+        "name": "kecan0406",
+        "url": "https://github.com/kecan0406"
+      },
+      {
+        "id": 128206726,
+        "name": "ssb2dmba",
+        "url": "https://github.com/ssb2dmba"
+      },
+      {
+        "id": 48302257,
+        "name": "choidabom",
+        "url": "https://github.com/choidabom"
+      },
+      {
+        "id": 1557253,
+        "name": "zebreus",
+        "url": "https://github.com/zebreus"
+      },
+      {
+        "id": 102120762,
+        "name": "WinterHana",
+        "url": "https://github.com/WinterHana"
+      },
+      {
+        "id": 129755123,
+        "name": "ShilpaG813",
+        "url": "https://github.com/ShilpaG813"
+      },
+      {
+        "id": 1580956,
+        "name": "chenrui333",
+        "url": "https://github.com/chenrui333"
+      },
+      {
+        "id": 463904,
+        "name": "revathskumar",
+        "url": "https://github.com/revathskumar"
+      },
+      {
+        "id": 628926,
+        "name": "melroy89",
+        "url": "https://github.com/melroy89"
+      },
+      {
+        "id": 1948922,
+        "name": "lntutor",
+        "url": "https://github.com/lntutor"
+      },
+      {
+        "id": 7890201,
+        "name": "wakest",
+        "url": "https://github.com/wakest"
+      },
+      {
+        "id": 11086561,
+        "name": "neverlish",
+        "url": "https://github.com/neverlish"
+      },
+      {
+        "id": 49172,
+        "name": "muffinista",
+        "url": "https://github.com/muffinista"
+      },
+      {
+        "id": 105257151,
+        "name": "ArchieTansaria",
+        "url": "https://github.com/ArchieTansaria"
+      }
+    ],
+    "botkit": [
+      {
+        "id": 12431,
+        "name": "dahlia",
+        "url": "https://github.com/dahlia"
+      },
+      {
+        "id": 17683473,
+        "name": "dodok8",
+        "url": "https://github.com/dodok8"
+      },
+      {
+        "id": 2296,
+        "name": "cheeaun",
+        "url": "https://github.com/cheeaun"
+      },
+      {
+        "id": 26626194,
+        "name": "moreal",
+        "url": "https://github.com/moreal"
+      },
+      {
+        "id": 21687,
+        "name": "lmorchard",
+        "url": "https://github.com/lmorchard"
+      }
+    ],
+    "hollo": [
+      {
+        "id": 12431,
+        "name": "dahlia",
+        "url": "https://github.com/dahlia"
+      },
+      {
+        "id": 30827,
+        "name": "ThisIsMissEm",
+        "url": "https://github.com/ThisIsMissEm"
+      },
+      {
+        "id": 7098860,
+        "name": "aliceif",
+        "url": "https://github.com/aliceif"
+      },
+      {
+        "id": 17683473,
+        "name": "dodok8",
+        "url": "https://github.com/dodok8"
+      },
+      {
+        "id": 925553,
+        "name": "ntsklab",
+        "url": "https://github.com/ntsklab"
+      },
+      {
+        "id": 1996642,
+        "name": "yamanoku",
+        "url": "https://github.com/yamanoku"
+      },
+      {
+        "id": 11853918,
+        "name": "notJoon",
+        "url": "https://github.com/notJoon"
+      },
+      {
+        "id": 110476652,
+        "name": "kecan0406",
+        "url": "https://github.com/kecan0406"
+      },
+      {
+        "id": 1049759,
+        "name": "quadr",
+        "url": "https://github.com/quadr"
+      },
+      {
+        "id": 614673,
+        "name": "peterjeschke",
+        "url": "https://github.com/peterjeschke"
+      },
+      {
+        "id": 128436,
+        "name": "longfin",
+        "url": "https://github.com/longfin"
+      },
+      {
+        "id": 10833976,
+        "name": "RangHo",
+        "url": "https://github.com/RangHo"
+      },
+      {
+        "id": 108175486,
+        "name": "honnip",
+        "url": "https://github.com/honnip"
+      },
+      {
+        "id": 21127288,
+        "name": "mkljczk",
+        "url": "https://github.com/mkljczk"
+      },
+      {
+        "id": 6403725,
+        "name": "HelgeKrueger",
+        "url": "https://github.com/HelgeKrueger"
+      },
+      {
+        "id": 43951,
+        "name": "joschi",
+        "url": "https://github.com/joschi"
+      },
+      {
+        "id": 455140,
+        "name": "mvanhorn",
+        "url": "https://github.com/mvanhorn"
+      },
+      {
+        "id": 2427963,
+        "name": "jaeyeol-yee",
+        "url": "https://github.com/jaeyeol-yee"
+      },
+      {
+        "id": 48414671,
+        "name": "naskya",
+        "url": "https://github.com/naskya"
+      },
+      {
+        "id": 76041920,
+        "name": "s3-odara",
+        "url": "https://github.com/s3-odara"
+      },
+      {
+        "id": 17678485,
+        "name": "devtedlee",
+        "url": "https://github.com/devtedlee"
+      },
+      {
+        "id": 68262615,
+        "name": "vigneshakaviki",
+        "url": "https://github.com/vigneshakaviki"
+      }
+    ],
+    "drfed": [
+      {
+        "id": 17683473,
+        "name": "dodok8",
+        "url": "https://github.com/dodok8"
+      },
+      {
+        "id": 12431,
+        "name": "dahlia",
+        "url": "https://github.com/dahlia"
+      },
+      {
+        "id": 61987505,
+        "name": "2chanhaeng",
+        "url": "https://github.com/2chanhaeng"
+      },
+      {
+        "id": 77471503,
+        "name": "sij411",
+        "url": "https://github.com/sij411"
+      }
+    ],
+    "feder": [
+      {
+        "id": 77471503,
+        "name": "sij411",
+        "url": "https://github.com/sij411"
+      },
+      {
+        "id": 12431,
+        "name": "dahlia",
+        "url": "https://github.com/dahlia"
+      }
+    ],
+    "fedify.com.es": [
+      {
+        "id": 12431,
+        "name": "dahlia",
+        "url": "https://github.com/dahlia"
+      }
+    ]
+  },
+  "supporters": [
+    {
+      "name": "AltStore",
+      "url": "https://opencollective.com/altstore"
+    },
+    {
+      "name": "Andy Piper",
+      "url": "https://opencollective.com/andypiper"
+    },
+    {
+      "name": "Blaine",
+      "url": "https://opencollective.com/blaine"
+    },
+    {
+      "name": "box464",
+      "url": "https://opencollective.com/box464"
+    },
+    {
+      "name": "Daniel Supernault",
+      "url": "https://opencollective.com/dansup"
+    },
+    {
+      "name": "Encyclia",
+      "url": "https://opencollective.com/jfietkau"
+    },
+    {
+      "name": "Erick González Aguilar",
+      "url": "https://opencollective.com/erick-gonzalez-aguilar"
+    },
+    {
+      "name": "Evan Prodromou",
+      "url": "https://opencollective.com/evan-prodromou"
+    },
+    {
+      "name": "Ghost",
+      "url": "https://opencollective.com/ghost"
+    },
+    {
+      "name": "magicpages.co",
+      "url": "https://opencollective.com/magicpagesco"
+    },
+    {
+      "name": "malte",
+      "url": "https://opencollective.com/malte3"
+    },
+    {
+      "name": "Nils Bergmann",
+      "url": "https://opencollective.com/noim"
+    },
+    {
+      "name": "nyanrus",
+      "url": "https://opencollective.com/nyanrus-0b3dc763"
+    },
+    {
+      "name": "okin",
+      "url": "https://opencollective.com/okin"
+    },
+    {
+      "name": "Rafael Goulart",
+      "url": "https://opencollective.com/rafael-goulart"
+    },
+    {
+      "name": "Rameez",
+      "url": "https://opencollective.com/rameez"
+    },
+    {
+      "name": "Robin Riley",
+      "url": "https://opencollective.com/robin-riley"
+    },
+    {
+      "name": "taye",
+      "url": "https://opencollective.com/taye"
+    },
+    {
+      "name": "tkgka",
+      "url": "https://opencollective.com/tkgka"
+    },
+    {
+      "name": "yamanoku",
+      "url": "https://opencollective.com/yamanoku"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+---
+import { maintainers, projects, repositoryUrl } from "../content/projects";
+import { collective, content, pagePath, type Language } from "../content/site";
+import PersonalName from "./PersonalName.astro";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const text = content[lang];
+const teamPath = pagePath(lang, "team");
+---
+
+<p>{text.description.home}</p>
+<p>{text.homeDetail}</p>
+
+<section aria-labelledby="projects">
+  <h2 id="projects">{text.projects}</h2>
+  {projects.map((project) => {
+    const team = maintainers.filter((person) => person.projects.some((id) => id === project.id));
+    return (
+      <article id={project.id}>
+        <h3>{project.name[lang]}</h3>
+        <p>{project.description[lang]}</p>
+        <ul>
+          {"website" in project && (
+            <li>
+              <a href={project.website}>{text.projectWebsite}</a>
+            </li>
+          )}
+          <li>
+            <a href={repositoryUrl(project.id)}>
+              {text.source} ({project.license})
+            </a>
+          </li>
+        </ul>
+        {team.length > 0 && (
+          <>
+            <h4>{text.maintainers}</h4>
+            <ul>
+              {team.map((person) => (
+                <li>
+                  <a href={`${teamPath}#${person.github}`}>
+                    <PersonalName name={person.name[lang]} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </article>
+    );
+  })}
+</section>
+
+<p>
+  <a href={teamPath}>{text.teamLink}</a>
+</p>
+
+<section aria-labelledby="contact">
+  <h2 id="contact">{text.contact}</h2>
+  <ul>
+    <li>
+      <a href={collective.fediverse} rel="me">
+        {text.updates} ({collective.fediverseHandle})
+      </a>
+    </li>
+    <li>
+      <a href={collective.matrix}>Matrix ({collective.matrixAddress})</a>
+    </li>
+    <li>
+      <a href={collective.github}>GitHub</a>
+    </li>
+  </ul>
+</section>

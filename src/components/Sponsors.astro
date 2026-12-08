@@ -1,0 +1,94 @@
+---
+import { loadDirectory } from "../content/directory.server";
+import { projects } from "../content/projects";
+import { collective, content, type Language } from "../content/site";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const text = content[lang];
+const { supporters } = await loadDirectory();
+---
+
+<p>{text.donationIntro}</p>
+<p>
+  <a href={collective.openCollective}>{text.donate}</a>
+</p>
+
+<section aria-labelledby="project-donations">
+  <h2 id="project-donations">{text.projectDonation}</h2>
+  <ul>
+    {projects.map(
+      (project) =>
+        "donation" in project && (
+          <li>
+            <a href={`${collective.openCollective}/projects/${project.donation}`}>
+              {project.name[lang]}
+            </a>
+          </li>
+        ),
+    )}
+  </ul>
+</section>
+
+<section
+  id="supporter-directory"
+  aria-labelledby="supporters"
+  data-supporters={JSON.stringify(supporters)}
+>
+  <h2 id="supporters">{text.publicSupporters}</h2>
+  <p>{text.supporterIntro}</p>
+  <p data-empty hidden={!!supporters?.length}>
+    <a href={collective.openCollective}>{text.supporterEmpty}</a>
+  </p>
+  <ul>
+    {supporters?.map((account) => (
+      <li>
+        <a href={account.url}>{account.name}</a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section aria-labelledby="institutional-support">
+  <h2 id="institutional-support">{text.institutionalSupport}</h2>
+  <ul>
+    <li>
+      <a href="https://www.sovereign.tech/tech/fedify">{text.stf}</a>
+    </li>
+    <li>
+      <a href="https://nlnet.nl/project/DrFed/">{text.nlnet}</a>
+    </li>
+  </ul>
+  <p>{text.nlnetCredit}</p>
+</section>
+
+<script>
+  import { refreshSupporters, type AccountLink } from "../content/directory";
+
+  const section = document.querySelector<HTMLElement>("#supporter-directory");
+  if (section) {
+    const list = section.querySelector("ul");
+    const empty = section.querySelector<HTMLElement>("[data-empty]");
+    const { supporters } = section.dataset;
+    if (list && empty && supporters) {
+      const previous: AccountLink[] | null = JSON.parse(supporters);
+      void refreshSupporters(previous).then((updated) => {
+        if (!updated || JSON.stringify(updated) === supporters) return;
+        list.replaceChildren(
+          ...updated.map((account) => {
+            const item = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = account.url;
+            link.textContent = account.name;
+            item.append(link);
+            return item;
+          }),
+        );
+        empty.hidden = updated.length > 0;
+      });
+    }
+  }
+</script>
