@@ -45,6 +45,7 @@ personal names and includes a glossary.
 
  -  [English writing guide](WRITING.en.md)
  -  [Korean writing guide](WRITING.ko.md)
+ -  [Japanese writing guide](WRITING.ja.md)
 
 Update the glossary and affected text in the same pull request when you
 change a term. Review the other guides when the change affects their terms.

@@ -1,4 +1,4 @@
-export const languages = ["en", "ko"] as const;
+export const languages = ["en", "ko", "ja"] as const;
 export type Language = (typeof languages)[number];
 
 export const pages = [
@@ -12,7 +12,7 @@ export const pages = [
 export type PageId = (typeof pages)[number];
 
 export function pagePath(language: Language, page: PageId): string {
-  const prefix = language === "en" ? "/" : "/ko/";
+  const prefix = language === "en" ? "/" : `/${language}/`;
   return page === "home" ? prefix : `${prefix}${page}/`;
 }
 
@@ -127,5 +127,57 @@ export const content = {
     nlnet: "DrFed는 2026년 6월부터 NLnet의 NGI0 Commons Fund 지원을 받았습니다.",
     nlnetCredit:
       "NLnet은 유럽연합 집행위원회의 차세대 인터넷 프로그램에서 보조금 협약 제101135429호에 따라 지원을 받아 이 기금을 마련했습니다. 스위스 교육·연구·혁신 사무국(SERI)도 재정을 지원합니다.",
+  },
+  ja: {
+    language: "日本語",
+    languageNavigation: "言語",
+    navigation: "メインメニュー",
+    title: {
+      home: "Fedify Collective",
+      about: "Fedify Collectiveについて",
+      team: "チーム",
+      contribute: "参加する",
+      sponsors: "支援する",
+      "code-of-conduct": "行動規範",
+    },
+    description: {
+      home: "ActivityPubとフェディバースのための自由・オープンソースソフトウェア（F/OSS）を作っています。",
+      about: "Fedifyフレームワークから始まったFedify Collectiveの歩みを紹介します。",
+      team: "Fedify Collectiveのプロジェクトを保守するメンテナーと、開発に参加するコントリビューターを紹介します。",
+      contribute:
+        "関心のあるプロジェクトを見つけて、バグの報告やコード、ドキュメント、翻訳の改善に参加できます。",
+      sponsors: "Fedify Collective全体にも個別のプロジェクトにも寄付できます。",
+      "code-of-conduct": "Fedify Collectiveの行動規範の草案です。",
+    },
+    homeDetail:
+      "サーバー同士が連携する仕組みを作ったり、自分のアカウントやボットを運用したりするためのツールを開発しています。サーバー間の通信に問題が起きたとき、原因を調べるためのツールもあります。",
+    projects: "プロジェクト",
+    projectWebsite: "プロジェクトのウェブサイト",
+    source: "ソースコード",
+    maintainers: "メンテナー",
+    teamLink: "チームの紹介を見る",
+    contributorTitle: "GitHubのコントリビューター",
+    contributorIntro:
+      "プロジェクトのリポジトリにコミットを残した方の一覧です。リリースのテストやバグ報告、ドキュメントの翻訳に協力してくださった方や、ほかの参加者を手助けしてくださった方にも感謝します。",
+    contributorFilter: "プロジェクトで絞り込む",
+    allProjects: "すべてのプロジェクト",
+    contributorEmpty: "コントリビューションの履歴は各プロジェクトのリポジトリで確認できます。",
+    noContributors: "このプロジェクトのGitHubコントリビューターは一覧にありません。",
+    contact: "お知らせと交流",
+    updates: "フェディバースでFedify Collectiveをフォローする",
+    website: "ウェブサイト",
+    donationIntro:
+      "Fedify Collective全体に寄付していただくと、私たちはその資金を必要なプロジェクトに配分できます。特定のプロジェクトを支援したい場合は、Open Collectiveでそのプロジェクトに直接寄付できます。",
+    donate: "Fedify Collectiveに寄付する",
+    projectDonation: "プロジェクトに直接寄付する",
+    publicSupporters: "Open Collectiveでの支援者",
+    supporterIntro:
+      "活動を支えてくださる個人や団体の皆さま、匿名で寄付してくださった皆さまに感謝します。",
+    supporterEmpty: "公開されている支援者の一覧はOpen Collectiveで確認できます。",
+    institutionalSupport: "機関からの投資と支援",
+    stf: "Sovereign Tech Fundは2025年と2026年にFedifyフレームワークに投資しました。",
+    nlnet: "DrFedは2026年6月からNLnetのNGI0 Commons Fundによる支援を受けています。",
+    nlnetCredit:
+      "NLnetは欧州委員会のNext Generation Internetプログラムから助成契約第101135429号に基づく資金援助を受け、この基金を設立しました。スイス教育・研究・イノベーション庁（SERI）も資金を提供しています。",
   },
 };

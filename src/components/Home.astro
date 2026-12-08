@@ -10,6 +10,7 @@ interface Props {
 const { lang } = Astro.props;
 const text = content[lang];
 const teamPath = pagePath(lang, "team");
+const parenthesize = (value: string) => (lang === "ja" ? `（${value}）` : ` (${value})`);
 ---
 
 <p>{text.description.home}</p>
@@ -30,9 +31,7 @@ const teamPath = pagePath(lang, "team");
             </li>
           )}
           <li>
-            <a href={repositoryUrl(project.id)}>
-              {text.source} ({project.license})
-            </a>
+            <a href={repositoryUrl(project.id)}>{text.source + parenthesize(project.license)}</a>
           </li>
         </ul>
         {team.length > 0 && (
@@ -63,11 +62,11 @@ const teamPath = pagePath(lang, "team");
   <ul>
     <li>
       <a href={collective.fediverse} rel="me">
-        {text.updates} ({collective.fediverseHandle})
+        {text.updates + parenthesize(collective.fediverseHandle)}
       </a>
     </li>
     <li>
-      <a href={collective.matrix}>Matrix ({collective.matrixAddress})</a>
+      <a href={collective.matrix}>{"Matrix" + parenthesize(collective.matrixAddress)}</a>
     </li>
     <li>
       <a href={collective.github}>GitHub</a>

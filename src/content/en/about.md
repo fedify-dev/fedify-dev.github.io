@@ -34,9 +34,9 @@ and go on to lead their own contributions with help from mentors.
 
 <p>
   <span class="personal-name"><span class="personal-name__primary">Jiwon Kwon</span>
-  <span class="personal-name__original" lang="ko-Hani">權祉源</span></span> and
+  <span class="personal-name__alternate" lang="ko-Hani">權祉源</span></span> and
   <span class="personal-name"><span class="personal-name__primary">ChanHaeng Lee</span>
-  <span class="personal-name__original" lang="ko-Hani">李璨行</span></span>
+  <span class="personal-name__alternate" lang="ko-Hani">李璨行</span></span>
   joined the project through OSSCA in 2025 and became maintainers of the framework
   in summer 2026. They now help mentor new contributors.
 </p>

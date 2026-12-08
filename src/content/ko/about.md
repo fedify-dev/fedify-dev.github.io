@@ -33,9 +33,9 @@ Fedify 프레임워크는 [2025년]과 [2026년] 오픈소스 컨트리뷰션 �
 
 <p>
   <span class="personal-name"><span class="personal-name__primary">권지원</span>
-  <span class="personal-name__original" lang="ko-Hani">權祉源</span></span>과
+  <span class="personal-name__alternate" lang="ko-Hani">權祉源</span></span>과
   <span class="personal-name"><span class="personal-name__primary">이찬행</span>
-  <span class="personal-name__original" lang="ko-Hani">李璨行</span></span>은
+  <span class="personal-name__alternate" lang="ko-Hani">李璨行</span></span>은
   2025년 OSSCA에서 프로젝트를 처음 만났습니다. 2026년 여름에 프레임워크
   메인테이너로 합류했고, 지금은 멘토로도 활동합니다.
 </p>

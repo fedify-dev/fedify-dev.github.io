@@ -5,16 +5,27 @@ interface Props {
   name: PersonalName;
 }
 
-const { primary, original } = Astro.props.name;
+const { primary, reading, alternate } = Astro.props.name;
 ---
 
 <span class="personal-name">
-  <span class="personal-name__primary">{primary}</span>
-  {original && (
+  <span class="personal-name__primary">
+    {reading ? (
+      <ruby>
+        {primary}
+        <rp>（</rp>
+        <rt>{reading}</rt>
+        <rp>）</rp>
+      </ruby>
+    ) : (
+      primary
+    )}
+  </span>
+  {alternate && (
     <>
       {" "}
-      <span class="personal-name__original" lang={original.lang}>
-        {original.text}
+      <span class="personal-name__alternate" lang={alternate.lang}>
+        {alternate.text}
       </span>
     </>
   )}

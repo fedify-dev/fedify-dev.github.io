@@ -1,9 +1,12 @@
 ---
 import AboutEn from "../content/en/about.md";
+import AboutJa from "../content/ja/about.md";
 import AboutKo from "../content/ko/about.md";
 import ConductEn from "../content/en/code-of-conduct.md";
+import ConductJa from "../content/ja/code-of-conduct.md";
 import ConductKo from "../content/ko/code-of-conduct.md";
 import ContributeEn from "../content/en/contribute.md";
+import ContributeJa from "../content/ja/contribute.md";
 import ContributeKo from "../content/ko/contribute.md";
 import Home from "../components/Home.astro";
 import Sponsors from "../components/Sponsors.astro";
@@ -27,9 +30,9 @@ interface Props {
 
 const { lang, page } = Astro.props;
 const copy = {
-  about: { en: AboutEn, ko: AboutKo },
-  contribute: { en: ContributeEn, ko: ContributeKo },
-  "code-of-conduct": { en: ConductEn, ko: ConductKo },
+  about: { en: AboutEn, ko: AboutKo, ja: AboutJa },
+  contribute: { en: ContributeEn, ko: ContributeKo, ja: ContributeJa },
+  "code-of-conduct": { en: ConductEn, ko: ConductKo, ja: ConductJa },
 };
 const Article = page in copy ? copy[page as keyof typeof copy][lang] : null;
 ---

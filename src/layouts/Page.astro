@@ -2,17 +2,16 @@
 import { content, languages, pages, pagePath, type Language, type PageId } from "../content/site";
 
 interface Props {
-  lang: Language | "ja";
-  page?: PageId;
+  lang: Language;
+  page: PageId;
 }
 
 const { lang, page } = Astro.props;
-const text = page && lang !== "ja" ? content[lang] : null;
+const text = content[lang];
 const siteName = "Fedify Collective";
-const title = text && page !== "home" && page ? `${text.title[page]} | ${siteName}` : siteName;
-const locales = { en: "en_US", ko: "ko_KR" };
-const local = text && lang !== "ja" && page ? { lang, page, text } : null;
-const url = local ? new URL(pagePath(local.lang, local.page), Astro.site) : null;
+const title = page === "home" ? siteName : `${text.title[page]} | ${siteName}`;
+const locales = { en: "en_US", ko: "ko_KR", ja: "ja_JP" };
+const url = new URL(pagePath(lang, page), Astro.site);
 ---
 
 <!doctype html>
@@ -21,82 +20,71 @@ const url = local ? new URL(pagePath(local.lang, local.page), Astro.site) : null
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    {local && url && (
-      <>
-        <meta name="description" content={local.text.description[local.page]} />
-        <link rel="canonical" href={url.href} />
-        {languages.map((language) => (
-          <link
-            rel="alternate"
-            hreflang={language}
-            href={new URL(pagePath(language, local.page), Astro.site).href}
-          />
-        ))}
-        <meta property="og:site_name" content={siteName} />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={local.text.description[local.page]} />
-        <meta property="og:url" content={url.href} />
-        <meta property="og:locale" content={locales[local.lang]} />
-        {languages
-          .filter((language) => language !== local.lang)
-          .map((language) => (
-            <meta property="og:locale:alternate" content={locales[language]} />
-          ))}
-      </>
-    )}
+    <meta name="description" content={text.description[page]} />
+    <link rel="canonical" href={url.href} />
+    {languages.map((language) => (
+      <link
+        rel="alternate"
+        hreflang={language}
+        href={new URL(pagePath(language, page), Astro.site).href}
+      />
+    ))}
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={text.description[page]} />
+    <meta property="og:url" content={url.href} />
+    <meta property="og:locale" content={locales[lang]} />
+    {languages
+      .filter((language) => language !== lang)
+      .map((language) => (
+        <meta property="og:locale:alternate" content={locales[language]} />
+      ))}
   </head>
   <body>
-    {local && (
-      <header>
-        <a href={pagePath(local.lang, "home")}>{siteName}</a>
-        <nav aria-label={local.text.navigation}>
-          <ul>
-            {pages
-              .filter((id) => id !== "home" && id !== "code-of-conduct")
-              .map((id) => (
-                <li>
-                  <a
-                    href={pagePath(local.lang, id)}
-                    aria-current={id === local.page ? "page" : undefined}
-                  >
-                    {local.text.title[id]}
-                  </a>
-                </li>
-              ))}
-          </ul>
-        </nav>
-        <nav aria-label={local.text.languageNavigation}>
-          <ul>
-            {languages.map((language) => (
+    <header>
+      <a href={pagePath(lang, "home")}>{siteName}</a>
+      <nav aria-label={text.navigation}>
+        <ul>
+          {pages
+            .filter((id) => id !== "home" && id !== "code-of-conduct")
+            .map((id) => (
               <li>
-                {language === local.lang ? (
-                  <span lang={language} aria-current="page">
-                    {content[language].language}
-                  </span>
-                ) : (
-                  <a
-                    href={pagePath(language, local.page)}
-                    lang={language}
-                    hreflang={language}
-                    rel="alternate"
-                  >
-                    {content[language].language}
-                  </a>
-                )}
+                <a href={pagePath(lang, id)} aria-current={id === page ? "page" : undefined}>
+                  {text.title[id]}
+                </a>
               </li>
             ))}
-          </ul>
-        </nav>
-      </header>
-    )}
+        </ul>
+      </nav>
+      <nav aria-label={text.languageNavigation}>
+        <ul>
+          {languages.map((language) => (
+            <li>
+              {language === lang ? (
+                <span lang={language} aria-current="page">
+                  {content[language].language}
+                </span>
+              ) : (
+                <a
+                  href={pagePath(language, page)}
+                  lang={language}
+                  hreflang={language}
+                  rel="alternate"
+                >
+                  {content[language].language}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
     <main>
       <slot />
     </main>
-    {local && (
-      <footer>
-        <a href={pagePath(local.lang, "code-of-conduct")}>{local.text.title["code-of-conduct"]}</a>
-      </footer>
-    )}
+    <footer>
+      <a href={pagePath(lang, "code-of-conduct")}>{text.title["code-of-conduct"]}</a>
+    </footer>
   </body>
 </html>
