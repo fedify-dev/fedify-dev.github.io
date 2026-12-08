@@ -523,86 +523,199 @@
       }
     ]
   },
+  "contributorNames": {
+    "2296": "Chee Aun",
+    "6770": "Evan Prodromou",
+    "12431": "Hong Minhee (洪 民憙)",
+    "21687": "Les Orchard",
+    "30827": "Emelia Smith",
+    "43951": "Jochen Schalanda",
+    "49172": "Cass Mitchell",
+    "128436": "Swen Mun",
+    "455140": "Matt Van Horn",
+    "463904": "Revath S Kumar",
+    "614673": "Peter Jeschke",
+    "628926": "Melroy van den Berg",
+    "925553": "NTSK",
+    "991592": "Michael Barrett",
+    "1049759": "Jung Juyoung",
+    "1557253": "Zebreus",
+    "1580956": "Rui Chen",
+    "1830910": "Scammo",
+    "1948922": "Loi Nguyen",
+    "1996642": "Oyama Michinoku",
+    "2427963": "Lee Jae-yeol",
+    "2682865": "Marshall Han",
+    "3218915": "Fabien O'Carroll",
+    "5177465": "Randy Wressell",
+    "6403725": "Helge",
+    "7098860": "aliceif",
+    "7126454": "paperbox",
+    "7890201": "Liaizon Wakest",
+    "8155259": "Iha Shin (신의하)",
+    "8201350": "Jiyu Park",
+    "9283638": "Willads Storm-Ritter",
+    "10833976": "Juhun Lee",
+    "11086561": "Jinho Hyeon",
+    "11706717": "스도리",
+    "11853918": "Lee ByeongJun",
+    "12120034": "An Nyeong",
+    "12275514": "dktsudgg (kyoujin)",
+    "14120445": "北雁云依",
+    "17678485": "ted-pool",
+    "17683473": "Hyeonseo Kim",
+    "20782897": "Jae Hui Hong",
+    "21127288": "nicole mikołajczyk",
+    "26626194": "Lee Dogeon",
+    "30289254": "Seoa Yoon",
+    "44942700": "Junghoon Ban",
+    "45380903": "Tyson Cung",
+    "48414671": "naskya",
+    "52066828": "박근형",
+    "52532871": "r4bb1t",
+    "53127288": "Fróði Karlsson",
+    "55968557": "0w0",
+    "60085941": "PGD",
+    "61589814": "HEESUN",
+    "61987505": "ChanHaeng Lee",
+    "68262615": "Vignesh",
+    "68272931": "채희원",
+    "68317788": "Song Hanseo",
+    "68762426": "NyanRus",
+    "71657609": "JongHyeon Kim (Bell)",
+    "72492122": "ojspp41",
+    "76041920": "小原晴太",
+    "77471503": "Jiwon Kwon",
+    "77558413": "Hasang Cho",
+    "83855181": "Jonnie",
+    "85143235": "Lakshitha Deshan (ReadY)",
+    "93631841": "JO YOUNGJAE",
+    "96415630": "Nahyun Park",
+    "102120762": "WinterHana",
+    "105257151": "archie",
+    "108175486": "정승우",
+    "108409327": "YU JIN",
+    "110476652": "kecan0406",
+    "115769951": "cos",
+    "128206726": "dmba.info",
+    "129494557": "m2nsp",
+    "129755123": "Shilpa G",
+    "144293896": "김정헌",
+    "169635444": "ye",
+    "202721995": "조성민"
+  },
   "supporters": [
     {
       "name": "AltStore",
-      "url": "https://opencollective.com/altstore"
+      "url": "https://opencollective.com/altstore",
+      "tier": "corporate-sponsor",
+      "image": "https://images.opencollective.com/altstore/361ad19/logo.png",
+      "website": "https://altstore.io/"
     },
     {
       "name": "Andy Piper",
-      "url": "https://opencollective.com/andypiper"
+      "url": "https://opencollective.com/andypiper",
+      "tier": "backers",
+      "website": "https://andypiper.me/"
     },
     {
       "name": "Blaine",
-      "url": "https://opencollective.com/blaine"
+      "url": "https://opencollective.com/blaine",
+      "tier": "supporter"
     },
     {
       "name": "box464",
-      "url": "https://opencollective.com/box464"
+      "url": "https://opencollective.com/box464",
+      "tier": "backers"
     },
     {
       "name": "Daniel Supernault",
-      "url": "https://opencollective.com/dansup"
+      "url": "https://opencollective.com/dansup",
+      "tier": "supporter",
+      "website": "https://pixelfed.org/"
     },
     {
       "name": "Encyclia",
-      "url": "https://opencollective.com/jfietkau"
+      "url": "https://opencollective.com/jfietkau",
+      "tier": "backers",
+      "website": "https://encyclia.pub/"
     },
     {
       "name": "Erick González Aguilar",
-      "url": "https://opencollective.com/erick-gonzalez-aguilar"
+      "url": "https://opencollective.com/erick-gonzalez-aguilar",
+      "tier": "supporter"
     },
     {
       "name": "Evan Prodromou",
-      "url": "https://opencollective.com/evan-prodromou"
+      "url": "https://opencollective.com/evan-prodromou",
+      "tier": "backers"
     },
     {
       "name": "Ghost",
-      "url": "https://opencollective.com/ghost"
+      "url": "https://opencollective.com/ghost",
+      "tier": "corporate-sponsor",
+      "image": "https://images.opencollective.com/ghost/587b716/logo.png",
+      "website": "https://ghost.org/"
     },
     {
       "name": "magicpages.co",
-      "url": "https://opencollective.com/magicpagesco"
+      "url": "https://opencollective.com/magicpagesco",
+      "tier": "sponsors",
+      "image": "https://images.opencollective.com/magicpagesco/fd5465c/logo.png",
+      "website": "https://magicpages.co/"
     },
     {
       "name": "malte",
-      "url": "https://opencollective.com/malte3"
+      "url": "https://opencollective.com/malte3",
+      "tier": "backers"
     },
     {
       "name": "Nils Bergmann",
-      "url": "https://opencollective.com/noim"
+      "url": "https://opencollective.com/noim",
+      "tier": "other"
     },
     {
       "name": "nyanrus",
-      "url": "https://opencollective.com/nyanrus-0b3dc763"
+      "url": "https://opencollective.com/nyanrus-0b3dc763",
+      "tier": "other",
+      "website": "https://nyanrus.github.io/"
     },
     {
       "name": "okin",
-      "url": "https://opencollective.com/okin"
+      "url": "https://opencollective.com/okin",
+      "tier": "backers"
     },
     {
       "name": "Rafael Goulart",
-      "url": "https://opencollective.com/rafael-goulart"
+      "url": "https://opencollective.com/rafael-goulart",
+      "tier": "backers"
     },
     {
       "name": "Rameez",
-      "url": "https://opencollective.com/rameez"
+      "url": "https://opencollective.com/rameez",
+      "tier": "other"
     },
     {
       "name": "Robin Riley",
-      "url": "https://opencollective.com/robin-riley"
+      "url": "https://opencollective.com/robin-riley",
+      "tier": "backers"
     },
     {
       "name": "taye",
-      "url": "https://opencollective.com/taye"
+      "url": "https://opencollective.com/taye",
+      "tier": "backers"
     },
     {
       "name": "tkgka",
-      "url": "https://opencollective.com/tkgka"
+      "url": "https://opencollective.com/tkgka",
+      "tier": "supporter",
+      "website": "https://app.xenon.social/"
     },
     {
       "name": "yamanoku",
-      "url": "https://opencollective.com/yamanoku"
+      "url": "https://opencollective.com/yamanoku",
+      "tier": "backers",
+      "website": "https://yamanoku.net/"
     }
   ]
 }

@@ -1,9 +1,10 @@
 ---
-import { listContributors } from "../content/directory";
+import { githubAvatar, listContributors } from "../content/directory";
 import { loadDirectory } from "../content/directory.server";
 import { maintainers, projects } from "../content/projects";
 import { content, pagePath, type Language } from "../content/site";
 import PersonalName from "./PersonalName.astro";
+import ProjectLogo from "./ProjectLogo.astro";
 
 interface Props {
   lang: Language;
@@ -12,73 +13,124 @@ interface Props {
 const { lang } = Astro.props;
 const text = content[lang];
 const home = pagePath(lang, "home");
-const { contributors: sources } = await loadDirectory();
-const contributors = listContributors(sources);
+const { contributors: sources, contributorNames } = await loadDirectory();
+const contributors = listContributors(sources, contributorNames);
 const projectNames = Object.fromEntries(
   projects.map((project) => [project.id, project.name[lang]]),
 );
 ---
 
-<p>{text.description.team}</p>
+<p class="page-intro">{text.description.team}</p>
 
-<section aria-labelledby="maintainers">
+<section class="people-section" aria-labelledby="maintainers">
   <h2 id="maintainers">{text.maintainers}</h2>
-  {maintainers.map((person) => (
-    <article id={person.github}>
-      <h3>
-        <PersonalName name={person.name[lang]} />
-      </h3>
-      <ul>
-        {person.projects.map((project) => (
-          <li>
-            <a href={`${home}#${project}`}>{projectNames[project]}</a>
-          </li>
-        ))}
-      </ul>
-      <ul>
-        <li>
-          <a href={person.website}>{text.website}</a>
-        </li>
-        <li>
-          <a href={person.profile}>{person.fediverse}</a>
-        </li>
-        <li>
-          <a href={`https://github.com/${person.github}`}>GitHub</a>
-        </li>
-      </ul>
-    </article>
-  ))}
+  <div class="maintainer-list">
+    {maintainers.map((person) => (
+      <article class="maintainer-row" id={person.github}>
+        <span class="avatar avatar-large">
+          <img
+            src={githubAvatar(person.githubId, 160)}
+            alt=""
+            width="72"
+            height="72"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          />
+        </span>
+        <div class="person-info">
+          <h3>
+            <PersonalName name={person.name[lang]} />
+          </h3>
+          <ul class="inline-list person-projects">
+            {person.projects.map((project) => (
+              <li>
+                <a href={`${home}#${project}`}>{projectNames[project]}</a>
+              </li>
+            ))}
+          </ul>
+          <ul class="inline-list person-links">
+            <li>
+              <a href={person.website}>{text.website}</a>
+            </li>
+            <li>
+              <a href={person.profile}>
+                <bdi class="network-address" dir="ltr">
+                  {person.fediverse}
+                </bdi>
+              </a>
+            </li>
+            <li>
+              <a href={`https://github.com/${person.github}`}>GitHub</a>
+            </li>
+          </ul>
+        </div>
+      </article>
+    ))}
+  </div>
 </section>
 
 <section
   id="contributor-directory"
+  class="people-section"
   aria-labelledby="github-contributors"
   data-sources={JSON.stringify(sources)}
+  data-contributor-names={JSON.stringify(contributorNames)}
   data-project-names={JSON.stringify(projectNames)}
   data-home={home}
 >
   <h2 id="github-contributors">{text.contributorTitle}</h2>
-  <p>{text.contributorIntro}</p>
-  <label hidden>
-    {text.contributorFilter}
-    <select>
-      <option value="">{text.allProjects}</option>
+  <p class="page-intro">{text.contributorIntro}</p>
+  <fieldset class="contributor-filter" hidden>
+    <legend>{text.contributorFilter}</legend>
+    <div class="contributor-filter-options">
+      <label>
+        <input type="radio" name="contributor-project" value="" checked />
+        <span class="contributor-filter-option">
+          <ProjectLogo project="all" />
+          {text.allProjects}
+        </span>
+      </label>
       {projects.map((project) => (
-        <option value={project.id}>{project.name[lang]}</option>
+        <label>
+          <input type="radio" name="contributor-project" value={project.id} />
+          <span class="contributor-filter-option">
+            <ProjectLogo project={project.id} />
+            {project.name[lang]}
+          </span>
+        </label>
       ))}
-    </select>
-  </label>
+    </div>
+  </fieldset>
   <p data-empty hidden={contributors.length > 0}>
     {text.contributorEmpty}
   </p>
   <p data-no-matches hidden>
     {text.noContributors}
   </p>
-  <ul>
+  <ul class="contributor-list">
     {contributors.map((person) => (
       <li data-projects={person.projects.join(" ")}>
-        <a href={person.url}>{person.name}</a>
-        <ul>
+        <a class="contributor-account" href={person.url}>
+          <span class="avatar">
+            <img
+              src={githubAvatar(person.id, 96)}
+              alt=""
+              width="40"
+              height="40"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+          </span>
+          <span class="contributor-identity">
+            <bdi class="contributor-name">{person.displayName ?? `@${person.name}`}</bdi>
+            {person.displayName && (
+              <bdi class="contributor-handle" dir="ltr">
+                @{person.name}
+              </bdi>
+            )}
+          </span>
+        </a>
+        <ul class="inline-list person-projects">
           {person.projects.map((project) => (
             <li>
               <a href={`${home}#${project}`}>{projectNames[project]}</a>
@@ -92,47 +144,85 @@ const projectNames = Object.fromEntries(
 
 <script>
   import {
+    githubAvatar,
     listContributors,
     refreshContributors,
+    type ContributorNames,
     type ContributorSources,
   } from "../content/directory";
   import type { ProjectId } from "../content/projects";
 
   const section = document.querySelector<HTMLElement>("#contributor-directory");
   if (section) {
-    const filter = section.querySelector("select");
-    const label = section.querySelector("label");
-    const list = section.querySelector("ul");
+    const filter = section.querySelector<HTMLFieldSetElement>(".contributor-filter");
+    const list = section.querySelector<HTMLUListElement>(".contributor-list");
     const noMatches = section.querySelector<HTMLElement>("[data-no-matches]");
     const empty = section.querySelector<HTMLElement>("[data-empty]");
-    const { sources, projectNames, home } = section.dataset;
+    const { sources, contributorNames, projectNames, home } = section.dataset;
 
-    if (filter && label && list && noMatches && empty && sources && projectNames && home) {
+    if (
+      filter &&
+      list &&
+      noMatches &&
+      empty &&
+      sources &&
+      contributorNames &&
+      projectNames &&
+      home
+    ) {
       const names: Record<ProjectId, string> = JSON.parse(projectNames);
+      const profiles: ContributorNames = JSON.parse(contributorNames);
       const previous: ContributorSources = JSON.parse(sources);
 
       function applyFilter() {
         if (!filter || !list || !noMatches) return;
+        const project = filter.querySelector<HTMLInputElement>("input:checked")?.value;
         const items = Array.from(list.children) as HTMLLIElement[];
         for (const item of items) {
-          item.hidden = !!filter.value && !item.dataset.projects?.split(" ").includes(filter.value);
+          item.hidden = !!project && !item.dataset.projects?.split(" ").includes(project);
         }
-        noMatches.hidden = !filter.value || items.some((item) => !item.hidden);
+        noMatches.hidden = !project || items.some((item) => !item.hidden);
       }
 
-      label.hidden = list.children.length === 0;
+      filter.hidden = list.children.length === 0;
       filter.addEventListener("change", applyFilter);
+      applyFilter();
       void refreshContributors(previous).then((updated) => {
         if (JSON.stringify(updated) === sources) return;
-        const rows = listContributors(updated);
+        const rows = listContributors(updated, profiles);
         list.replaceChildren(
           ...rows.map((row) => {
             const item = document.createElement("li");
             item.dataset.projects = row.projects.join(" ");
             const account = document.createElement("a");
+            account.className = "contributor-account";
             account.href = row.url;
-            account.textContent = row.name;
+            const avatar = document.createElement("span");
+            avatar.className = "avatar";
+            const photo = document.createElement("img");
+            photo.src = githubAvatar(row.id, 96);
+            photo.alt = "";
+            photo.width = 40;
+            photo.height = 40;
+            photo.loading = "lazy";
+            photo.referrerPolicy = "no-referrer";
+            avatar.append(photo);
+            const identity = document.createElement("span");
+            identity.className = "contributor-identity";
+            const name = document.createElement("bdi");
+            name.className = "contributor-name";
+            name.textContent = row.displayName ?? `@${row.name}`;
+            identity.append(name);
+            if (row.displayName) {
+              const handle = document.createElement("bdi");
+              handle.className = "contributor-handle";
+              handle.dir = "ltr";
+              handle.textContent = `@${row.name}`;
+              identity.append(" ", handle);
+            }
+            account.append(avatar, identity);
             const projectList = document.createElement("ul");
+            projectList.className = "inline-list person-projects";
             for (const project of row.projects) {
               const li = document.createElement("li");
               const link = document.createElement("a");
@@ -146,7 +236,7 @@ const projectNames = Object.fromEntries(
           }),
         );
         empty.hidden = rows.length > 0;
-        label.hidden = rows.length === 0;
+        filter.hidden = rows.length === 0;
         applyFilter();
       });
     }

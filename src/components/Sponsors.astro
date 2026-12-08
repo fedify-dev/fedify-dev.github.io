@@ -1,7 +1,9 @@
 ---
+import { supporterTiers } from "../content/directory";
 import { loadDirectory } from "../content/directory.server";
 import { projects } from "../content/projects";
 import { collective, content, type Language } from "../content/site";
+import ProjectLogo from "./ProjectLogo.astro";
 
 interface Props {
   lang: Language;
@@ -12,29 +14,44 @@ const text = content[lang];
 const { supporters } = await loadDirectory();
 ---
 
-<p>{text.donationIntro}</p>
-<p>
-  <a href={collective.openCollective}>{text.donate}</a>
-</p>
+<div class="sponsor-intro">
+  <p>{text.donationIntro}</p>
+  <p class="sponsor-actions">
+    <a href={collective.openCollective}>{text.donate}</a>
+    <a href="#project-donations">{text.projectDonation}</a>
+  </p>
+</div>
 
-<section aria-labelledby="project-donations">
-  <h2 id="project-donations">{text.projectDonation}</h2>
-  <ul>
-    {projects.map(
-      (project) =>
-        "donation" in project && (
-          <li>
-            <a href={`${collective.openCollective}/projects/${project.donation}`}>
-              {project.name[lang]}
-            </a>
-          </li>
-        ),
-    )}
-  </ul>
+<section class="sponsor-section" aria-labelledby="institutional-support">
+  <h2 id="institutional-support">{text.institutionalSupport}</h2>
+  <div class="grant-list">
+    <article class="grant">
+      <a class="grant-logo" href="https://www.sovereign.tech/tech/fedify">
+        <img
+          src="/funding/sovereign-tech.svg"
+          alt="Sovereign Tech Agency"
+          width="160"
+          height="51"
+        />
+      </a>
+      <h3>Sovereign Tech Fund</h3>
+      <p>{text.stf}</p>
+    </article>
+    <article class="grant">
+      <a class="grant-logo" href="https://nlnet.nl/project/DrFed/">
+        <img src="/funding/nlnet.svg" alt="NLnet" width="91" height="35" />
+        <img src="/funding/ngi0-commons-fund.svg" alt="NGI0 Commons Fund" width="126" height="35" />
+      </a>
+      <h3>NLnet · NGI0 Commons Fund</h3>
+      <p>{text.nlnet}</p>
+      <p class="grant-credit">{text.nlnetCredit}</p>
+    </article>
+  </div>
 </section>
 
 <section
   id="supporter-directory"
+  class="sponsor-section"
   aria-labelledby="supporters"
   data-supporters={JSON.stringify(supporters)}
 >
@@ -43,52 +60,99 @@ const { supporters } = await loadDirectory();
   <p data-empty hidden={!!supporters?.length}>
     <a href={collective.openCollective}>{text.supporterEmpty}</a>
   </p>
-  <ul>
-    {supporters?.map((account) => (
-      <li>
-        <a href={account.url}>{account.name}</a>
-      </li>
-    ))}
-  </ul>
+  {supporterTiers.map((tier) => {
+    const members = supporters?.filter((member) => member.tier === tier) ?? [];
+    return (
+      <section
+        class="supporter-tier"
+        data-tier={tier}
+        aria-labelledby={`supporter-${tier}`}
+        hidden={members.length === 0}
+      >
+        <h3 id={`supporter-${tier}`}>{text.supporterTiers[tier]}</h3>
+        <ul class="supporter-list">
+          {members.map((account) => (
+            <li>
+              <a href={account.website ?? account.url}>
+                {account.image && (
+                  <img
+                    class="supporter-logo"
+                    src={account.image}
+                    alt=""
+                    width="72"
+                    height="72"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                  />
+                )}
+                <bdi>{account.name}</bdi>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  })}
 </section>
 
-<section aria-labelledby="institutional-support">
-  <h2 id="institutional-support">{text.institutionalSupport}</h2>
-  <ul>
-    <li>
-      <a href="https://www.sovereign.tech/tech/fedify">{text.stf}</a>
-    </li>
-    <li>
-      <a href="https://nlnet.nl/project/DrFed/">{text.nlnet}</a>
-    </li>
+<section class="sponsor-section" aria-labelledby="project-donations">
+  <h2 id="project-donations">{text.projectDonation}</h2>
+  <ul class="project-funding-list">
+    {projects.map(
+      (project) =>
+        "donation" in project && (
+          <li>
+            <a href={`${collective.openCollective}/projects/${project.donation}`}>
+              <ProjectLogo project={project.id} />
+              {project.name[lang]}
+            </a>
+          </li>
+        ),
+    )}
   </ul>
-  <p>{text.nlnetCredit}</p>
 </section>
 
 <script>
-  import { refreshSupporters, type AccountLink } from "../content/directory";
+  import { refreshSupporters, type Supporter } from "../content/directory";
 
   const section = document.querySelector<HTMLElement>("#supporter-directory");
-  if (section) {
-    const list = section.querySelector("ul");
-    const empty = section.querySelector<HTMLElement>("[data-empty]");
-    const { supporters } = section.dataset;
-    if (list && empty && supporters) {
-      const previous: AccountLink[] | null = JSON.parse(supporters);
-      void refreshSupporters(previous).then((updated) => {
-        if (!updated || JSON.stringify(updated) === supporters) return;
+  const snapshot = section?.dataset.supporters;
+  const empty = section?.querySelector<HTMLElement>("[data-empty]");
+  if (section && snapshot && empty) {
+    const previous: Supporter[] | null = JSON.parse(snapshot);
+    const groups = section.querySelectorAll<HTMLElement>("[data-tier]");
+    void refreshSupporters(previous).then((updated) => {
+      if (!updated || JSON.stringify(updated) === snapshot) return;
+      for (const group of groups) {
+        const list = group.querySelector("ul");
+        if (!list) continue;
+        const members = updated.filter((account) => account.tier === group.dataset.tier);
         list.replaceChildren(
-          ...updated.map((account) => {
+          ...members.map((account) => {
             const item = document.createElement("li");
             const link = document.createElement("a");
-            link.href = account.url;
-            link.textContent = account.name;
+            link.href = account.website ?? account.url;
+            if (account.image) {
+              const logo = document.createElement("img");
+              logo.className = "supporter-logo";
+              logo.src = account.image;
+              logo.alt = "";
+              logo.width = 72;
+              logo.height = 72;
+              logo.loading = "lazy";
+              logo.referrerPolicy = "no-referrer";
+              link.append(logo);
+            }
+            const name = document.createElement("bdi");
+            name.textContent = account.name;
+            link.append(name);
             item.append(link);
             return item;
           }),
         );
-        empty.hidden = updated.length > 0;
-      });
-    }
+        group.hidden = members.length === 0;
+      }
+      empty.hidden = updated.length > 0;
+    });
   }
 </script>

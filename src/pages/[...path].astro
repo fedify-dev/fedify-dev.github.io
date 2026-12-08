@@ -38,9 +38,21 @@ const Article = page in copy ? copy[page as keyof typeof copy][lang] : null;
 ---
 
 <Page lang={lang} page={page}>
-  <h1>{content[lang].title[page]}</h1>
+  {page !== "home" && <h1 class="page-title">{content[lang].title[page]}</h1>}
   {page === "home" && <Home lang={lang} />}
   {page === "team" && <Team lang={lang} />}
   {page === "sponsors" && <Sponsors lang={lang} />}
-  {Article && <Article />}
+  {Article &&
+    (page === "about" ? (
+      <div class="about-content">
+        <img class="about-logo" src="/favicon.svg" alt="" width="160" height="160" />
+        <div class="prose">
+          <Article />
+        </div>
+      </div>
+    ) : (
+      <div class="prose">
+        <Article />
+      </div>
+    ))}
 </Page>

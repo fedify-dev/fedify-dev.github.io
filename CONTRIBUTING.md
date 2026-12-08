@@ -50,6 +50,8 @@ personal names and includes a glossary.
 Update the glossary and affected text in the same pull request when you
 change a term. Review the other guides when the change affects their terms.
 
+For layout, typography, and artwork, see the [website design guide](DESIGN.md).
+
 Respect people's stated pronouns. Check primary sources for project status,
 licenses, maintainer roles, and funding. The
 [artwork notes](artwork/README.md) document the logo's license and attribution.

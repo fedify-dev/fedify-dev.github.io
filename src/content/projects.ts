@@ -10,6 +10,7 @@ export const projects = [
       ja: "ActivityPubサーバーを作るためのTypeScriptフレームワークです。アクティビティの配信、リクエストの署名、アカウントの検索などを任せられるので、アプリケーションの開発に集中できます。",
     },
     website: "https://fedify.dev/",
+    fediverse: { handle: "@fedify@hackers.pub", url: "https://hackers.pub/@fedify" },
     donation: "fedify-framework",
     license: "MIT",
   },
@@ -22,6 +23,7 @@ export const projects = [
       ja: "フェディバースのボットを作るためのTypeScriptツールキットです。各ボットは独立したActivityPubサーバーとして動作し、自分のアドレスで投稿や返信をしたり、ほかのアカウントをフォローしたりできます。",
     },
     website: "https://botkit.fedify.dev/",
+    fediverse: { handle: "@botkit@hackers.pub", url: "https://hackers.pub/@botkit" },
     donation: "botkit-by-fedify",
     license: "AGPL-3.0",
   },
@@ -34,6 +36,7 @@ export const projects = [
       ja: "一人で運用できる連合型マイクロブログです。CommonMarkで投稿を書けます。好きなMastodon互換クライアントで投稿を読んだり公開したりできます。",
     },
     website: "https://docs.hollo.social/",
+    fediverse: { handle: "@hollo@hollo.social", url: "https://hollo.social/@hollo" },
     donation: "hollo",
     license: "AGPL-3.0",
   },
@@ -46,6 +49,7 @@ export const projects = [
       ja: "ActivityPubをデバッグするためのウェブツールです。オブジェクトやアクティビティを調べて、配信が失敗した箇所や、同じデータをサーバーごとにどう解釈しているかを確認できます。",
     },
     website: "https://drfed.org/",
+    fediverse: { handle: "@drfed@hackers.pub", url: "https://hackers.pub/@drfed" },
     donation: "drfed",
     license: "AGPL-3.0",
   },
@@ -87,6 +91,7 @@ export interface PersonalName {
   alternate?: { text: string; lang: string };
 }
 
+// Keep maintainers in the order they joined the Collective.
 export const maintainers = [
   {
     name: {
@@ -99,10 +104,24 @@ export const maintainers = [
       },
     },
     github: "dahlia",
+    githubId: 12431,
     website: "https://hongminhee.org/",
     fediverse: "@hongminhee@hollo.social",
     profile: "https://hollo.social/@hongminhee",
     projects: ["fedify", "botkit", "hollo", "drfed"],
+  },
+  {
+    name: {
+      en: { primary: "Emelia Smith" },
+      ko: { primary: "어밀리어 스미스", alternate: { text: "Emelia Smith", lang: "en-GB" } },
+      ja: { primary: "エミリア・スミス", alternate: { text: "Emelia Smith", lang: "en-GB" } },
+    },
+    github: "ThisIsMissEm",
+    githubId: 30827,
+    website: "https://brandedcode.com/",
+    fediverse: "@thisismissem@hachyderm.io",
+    profile: "https://hachyderm.io/@thisismissem",
+    projects: ["hollo"],
   },
   {
     name: {
@@ -115,6 +134,7 @@ export const maintainers = [
       },
     },
     github: "sij411",
+    githubId: 77471503,
     website: "https://kwonjiwon.org/",
     fediverse: "@z9mb1@hackers.pub",
     profile: "https://hackers.pub/@z9mb1",
@@ -131,6 +151,7 @@ export const maintainers = [
       },
     },
     github: "2chanhaeng",
+    githubId: 61987505,
     website: "https://chomu.dev/",
     fediverse: "@2chanhaeng@hackers.pub",
     profile: "https://hackers.pub/@2chanhaeng",
@@ -147,26 +168,16 @@ export const maintainers = [
       },
     },
     github: "dodok8",
+    githubId: 17683473,
     website: "https://gaebalgom.work/",
     fediverse: "@gaebalgom@hackers.pub",
     profile: "https://hackers.pub/@gaebalgom",
     projects: ["drfed"],
   },
-  {
-    name: {
-      en: { primary: "Emelia Smith" },
-      ko: { primary: "어밀리어 스미스", alternate: { text: "Emelia Smith", lang: "en-GB" } },
-      ja: { primary: "エミリア・スミス", alternate: { text: "Emelia Smith", lang: "en-GB" } },
-    },
-    github: "ThisIsMissEm",
-    website: "https://brandedcode.com/",
-    fediverse: "@thisismissem@hachyderm.io",
-    profile: "https://hachyderm.io/@thisismissem",
-    projects: ["hollo"],
-  },
 ] satisfies Array<{
   name: Record<Language, PersonalName>;
   github: string;
+  githubId: number;
   website: string;
   fediverse: string;
   profile: string;

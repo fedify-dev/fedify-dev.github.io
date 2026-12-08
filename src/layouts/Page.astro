@@ -1,4 +1,8 @@
 ---
+import "@fontsource-variable/atkinson-hyperlegible-next";
+import "@fontsource-variable/noto-sans-jp";
+import "@fontsource-variable/noto-sans-kr";
+import "../styles/site.css";
 import {
   collective,
   content,
@@ -15,10 +19,16 @@ interface Props {
 }
 
 const { lang, page } = Astro.props;
+const showThemeControl = import.meta.env.DEV;
 const text = content[lang];
 const siteName = "Fedify Collective";
 const title = page === "home" ? siteName : `${text.title[page]} | ${siteName}`;
 const description = text.description[page];
+const controls = {
+  en: { skip: "Skip to content", theme: "Theme", system: "System", light: "Light", dark: "Dark" },
+  ko: { skip: "본문으로 건너뛰기", theme: "테마", system: "시스템", light: "밝게", dark: "어둡게" },
+  ja: { skip: "本文へ移動", theme: "テーマ", system: "システム", light: "ライト", dark: "ダーク" },
+}[lang];
 const locales = { en: "en_US", ko: "ko_KR", ja: "ja_JP" };
 const url = new URL(pagePath(lang, page), Astro.site);
 const structuredData =
@@ -44,6 +54,17 @@ const structuredData =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    {showThemeControl && <script is:inline>
+      try {
+        const preference = localStorage.getItem("fedify-theme");
+        if (preference === "dark" || preference === "light") {
+          document.documentElement.dataset.theme = preference;
+        }
+      } catch {
+        // Theme remains available when storage is blocked.
+      }
+    </script>}
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
@@ -82,50 +103,111 @@ const structuredData =
       />
     )}
   </head>
-  <body>
-    <header>
-      <a href={pagePath(lang, "home")}>{siteName}</a>
-      <nav aria-label={text.navigation}>
-        <ul>
-          {pages
-            .filter((id) => id !== "home" && id !== "code-of-conduct")
-            .map((id) => (
-              <li>
-                <a href={pagePath(lang, id)} aria-current={id === page ? "page" : undefined}>
-                  {text.title[id]}
-                </a>
-              </li>
-            ))}
-        </ul>
-      </nav>
-      <nav aria-label={text.languageNavigation}>
-        <ul>
-          {languages.map((language) => (
-            <li>
-              {language === lang ? (
-                <span lang={language} aria-current="page">
-                  {content[language].language}
-                </span>
-              ) : (
-                <a
-                  href={pagePath(language, page)}
-                  lang={language}
-                  hreflang={language}
-                  rel="alternate"
-                >
-                  {content[language].language}
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
-      </nav>
+  <body data-page={page}>
+    <a class="skip-link" href="#main-content">
+      {controls.skip}
+    </a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href={pagePath(lang, "home")}>
+          <img src="/favicon.svg" alt="" width="34" height="34" />
+          {siteName}
+        </a>
+        <nav class="main-navigation" aria-label={text.navigation}>
+          <ul>
+            {pages
+              .filter((id) => id !== "home" && id !== "code-of-conduct")
+              .map((id) => (
+                <li>
+                  <a href={pagePath(lang, id)} aria-current={id === page ? "page" : undefined}>
+                    {text.title[id]}
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </nav>
+        <div class="site-tools">
+          <nav class="language-navigation" aria-label={text.languageNavigation}>
+            <ul>
+              {languages.map((language) => (
+                <li>
+                  {language === lang ? (
+                    <span lang={language} aria-current="page">
+                      {content[language].language}
+                    </span>
+                  ) : (
+                    <a
+                      href={pagePath(language, page)}
+                      lang={language}
+                      hreflang={language}
+                      rel="alternate"
+                    >
+                      {content[language].language}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+          {showThemeControl && (
+            <>
+              <label class="theme-control" hidden>
+                {controls.theme}
+                <select id="site-theme">
+                  <option value="system">{controls.system}</option>
+                  <option value="light">{controls.light}</option>
+                  <option value="dark">{controls.dark}</option>
+                </select>
+              </label>
+              <script is:inline>
+                (() => {
+                  const theme = document.querySelector("#site-theme");
+                  const root = document.documentElement;
+                  theme.value = root.dataset.theme ?? "system";
+                  theme.parentElement.hidden = false;
+                  theme.addEventListener("change", () => {
+                    if (theme.value === "system") delete root.dataset.theme;
+                    else root.dataset.theme = theme.value;
+                    try {
+                      localStorage.setItem("fedify-theme", theme.value);
+                    } catch {
+                      // Theme remains available when storage is blocked.
+                    }
+                  });
+                })();
+              </script>
+            </>
+          )}
+        </div>
+      </div>
     </header>
-    <main>
+    <main id="main-content" class="shell" tabindex="-1">
       <slot />
     </main>
-    <footer>
-      <a href={pagePath(lang, "code-of-conduct")}>{text.title["code-of-conduct"]}</a>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand" href={pagePath(lang, "home")}>
+          {siteName}
+        </a>
+        <ul class="inline-list">
+          <li>
+            <a href={collective.github}>GitHub</a>
+          </li>
+          <li>
+            <a href={collective.matrix}>Matrix</a>
+          </li>
+          <li>
+            <a href={collective.fediverse} rel="me">
+              <bdi class="network-address" dir="ltr">
+                {collective.fediverseHandle}
+              </bdi>
+            </a>
+          </li>
+          <li>
+            <a href={pagePath(lang, "code-of-conduct")}>{text.title["code-of-conduct"]}</a>
+          </li>
+        </ul>
+      </div>
     </footer>
   </body>
 </html>

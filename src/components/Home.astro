@@ -2,6 +2,7 @@
 import { maintainers, projects, repositoryUrl } from "../content/projects";
 import { collective, content, pagePath, type Language } from "../content/site";
 import PersonalName from "./PersonalName.astro";
+import ProjectLogo from "./ProjectLogo.astro";
 
 interface Props {
   lang: Language;
@@ -10,63 +11,125 @@ interface Props {
 const { lang } = Astro.props;
 const text = content[lang];
 const teamPath = pagePath(lang, "team");
+const browseProjects = { en: "Browse projects", ko: "프로젝트 보기", ja: "プロジェクトを見る" }[
+  lang
+];
 const parenthesize = (value: string) => (lang === "ja" ? `（${value}）` : ` (${value})`);
+const intro = text.description.home;
+const fediverse = { en: "fediverse", ko: "연합우주", ja: "フェディバース" }[lang];
+const introLinks = [
+  { label: "ActivityPub", href: "https://activitypub.rocks/" },
+  { label: fediverse, href: "https://fediverse.info/" },
+]
+  .map((link) => ({ ...link, start: intro.indexOf(link.label) }))
+  .filter(({ start }) => start >= 0)
+  .sort((a, b) => a.start - b.start);
+let introOffset = 0;
+const introParts = introLinks.map(({ label, href, start }) => {
+  const before = intro.slice(introOffset, start);
+  introOffset = start + label.length;
+  return { before, label, href };
+});
 ---
 
-<p>{text.description.home}</p>
-<p>{text.homeDetail}</p>
-
-<section aria-labelledby="projects">
-  <h2 id="projects">{text.projects}</h2>
-  {projects.map((project) => {
-    const team = maintainers.filter((person) => person.projects.some((id) => id === project.id));
-    return (
-      <article id={project.id}>
-        <h3>{project.name[lang]}</h3>
-        <p>{project.description[lang]}</p>
-        <ul>
-          {"website" in project && (
-            <li>
-              <a href={project.website}>{text.projectWebsite}</a>
-            </li>
-          )}
-          <li>
-            <a href={repositoryUrl(project.id)}>{text.source + parenthesize(project.license)}</a>
-          </li>
-        </ul>
-        {team.length > 0 && (
-          <>
-            <h4>{text.maintainers}</h4>
-            <ul>
-              {team.map((person) => (
-                <li>
-                  <a href={`${teamPath}#${person.github}`}>
-                    <PersonalName name={person.name[lang]} />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </article>
-    );
-  })}
+<section class="hero" aria-labelledby="home-title">
+  <div class="hero-copy">
+    <h1 id="home-title">{text.title.home}</h1>
+    <p class="hero-lead">
+      {introParts.map(({ before, label, href }) => (
+        <>
+          {before}
+          <a href={href}>{label}</a>
+        </>
+      ))}
+      {intro.slice(introOffset)}
+    </p>
+    <p class="hero-detail">{text.homeDetail}</p>
+    <div class="hero-actions">
+      <a class="browse-projects" href="#projects">
+        <span aria-hidden="true">↓</span> {browseProjects}
+      </a>
+      <a href={pagePath(lang, "contribute")}>{text.title.contribute}</a>
+      <a href={teamPath}>{text.teamLink}</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src="/favicon.svg" alt="" width="216" height="216" fetchpriority="high" />
+  </div>
 </section>
 
-<p>
-  <a href={teamPath}>{text.teamLink}</a>
-</p>
+<section class="project-section" aria-labelledby="projects">
+  <h2 id="projects">{text.projects}</h2>
+  <div class="project-directory">
+    {projects.map((project) => {
+      const team = maintainers.filter((person) => person.projects.some((id) => id === project.id));
+      return (
+        <article class="project-row" id={project.id}>
+          <div class="project-name">
+            <ProjectLogo project={project.id} />
+            <h3>{project.name[lang]}</h3>
+          </div>
+          <div class="project-summary">
+            <p>{project.description[lang]}</p>
+            <ul class="inline-list project-links">
+              {"website" in project && (
+                <li>
+                  <a href={project.website}>{text.projectWebsite}</a>
+                </li>
+              )}
+              <li>
+                <a href={repositoryUrl(project.id)}>{text.source}</a>
+                <span class="license-label">{parenthesize(project.license)}</span>
+              </li>
+              {"fediverse" in project && (
+                <li>
+                  <a href={project.fediverse.url}>
+                    <bdi class="network-address" dir="ltr">
+                      {project.fediverse.handle}
+                    </bdi>
+                  </a>
+                </li>
+              )}
+            </ul>
+            {team.length > 0 && (
+              <div class="project-maintainer-group">
+                <h4 class="project-maintainers-label">{text.maintainers}</h4>
+                <ul class="inline-list project-maintainers">
+                  {team.map((person) => (
+                    <li>
+                      <a href={`${teamPath}#${person.github}`}>
+                        <PersonalName name={person.name[lang]} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>
 
-<section aria-labelledby="contact">
+<section class="contact-section" aria-labelledby="contact">
   <h2 id="contact">{text.contact}</h2>
-  <ul>
+  <ul class="contact-list">
     <li>
       <a href={collective.fediverse} rel="me">
-        {text.updates + parenthesize(collective.fediverseHandle)}
+        {text.updates}
+        <bdi class="network-address" dir="ltr">
+          {collective.fediverseHandle}
+        </bdi>
       </a>
     </li>
     <li>
-      <a href={collective.matrix}>{"Matrix" + parenthesize(collective.matrixAddress)}</a>
+      <a href={collective.matrix}>
+        Matrix
+        <bdi class="network-address" dir="ltr">
+          {collective.matrixAddress}
+        </bdi>
+      </a>
     </li>
     <li>
       <a href={collective.github}>GitHub</a>

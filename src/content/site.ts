@@ -68,6 +68,13 @@ export const content = {
     donate: "Donate to the Fedify Collective",
     projectDonation: "Give to a project",
     publicSupporters: "Open Collective supporters",
+    supporterTiers: {
+      "corporate-sponsor": "Corporate sponsors",
+      sponsors: "Sponsors",
+      supporter: "Supporters",
+      backers: "Backers",
+      other: "Other donations",
+    },
     supporterIntro:
       "Thank you to the people and organizations that support this work, including everyone who gives anonymously.",
     supporterEmpty: "See Open Collective for the public supporter list.",
@@ -119,6 +126,13 @@ export const content = {
     donate: "Fedify Collective 후원하기",
     projectDonation: "프로젝트에 직접 후원하기",
     publicSupporters: "Open Collective 후원자",
+    supporterTiers: {
+      "corporate-sponsor": "기업 스폰서",
+      sponsors: "스폰서",
+      supporter: "서포터",
+      backers: "백커",
+      other: "기타 후원",
+    },
     supporterIntro:
       "후원해 주신 개인과 단체에 감사드립니다. 익명으로 뜻을 보태 주신 분들께도 감사드립니다.",
     supporterEmpty: "공개 후원자 명단은 Open Collective에서 볼 수 있습니다.",
@@ -171,6 +185,13 @@ export const content = {
     donate: "Fedify Collectiveに寄付する",
     projectDonation: "プロジェクトに直接寄付する",
     publicSupporters: "Open Collectiveでの支援者",
+    supporterTiers: {
+      "corporate-sponsor": "企業スポンサー",
+      sponsors: "スポンサー",
+      supporter: "サポーター",
+      backers: "バッカー",
+      other: "その他の寄付",
+    },
     supporterIntro:
       "活動を支えてくださる個人や団体の皆さま、匿名で寄付してくださった皆さまに感謝します。",
     supporterEmpty: "公開されている支援者の一覧はOpen Collectiveで確認できます。",
