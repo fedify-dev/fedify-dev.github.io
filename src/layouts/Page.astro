@@ -1,5 +1,13 @@
 ---
-import { content, languages, pages, pagePath, type Language, type PageId } from "../content/site";
+import {
+  collective,
+  content,
+  languages,
+  pages,
+  pagePath,
+  type Language,
+  type PageId,
+} from "../content/site";
 
 interface Props {
   lang: Language;
@@ -10,8 +18,25 @@ const { lang, page } = Astro.props;
 const text = content[lang];
 const siteName = "Fedify Collective";
 const title = page === "home" ? siteName : `${text.title[page]} | ${siteName}`;
+const description = text.description[page];
 const locales = { en: "en_US", ko: "ko_KR", ja: "ja_JP" };
 const url = new URL(pagePath(lang, page), Astro.site);
+const structuredData =
+  url.pathname === "/"
+    ? {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: siteName,
+        url: url.href,
+        inLanguage: languages,
+        publisher: {
+          "@type": "Organization",
+          name: siteName,
+          url: url.href,
+          sameAs: [collective.github, collective.fediverse, collective.openCollective],
+        },
+      }
+    : null;
 ---
 
 <!doctype html>
@@ -20,8 +45,10 @@ const url = new URL(pagePath(lang, page), Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={text.description[page]} />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
     <link rel="canonical" href={url.href} />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     {languages.map((language) => (
       <link
         rel="alternate"
@@ -29,10 +56,15 @@ const url = new URL(pagePath(lang, page), Astro.site);
         href={new URL(pagePath(language, page), Astro.site).href}
       />
     ))}
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(pagePath("en", page), Astro.site).href}
+    />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={text.description[page]} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={url.href} />
     <meta property="og:locale" content={locales[lang]} />
     {languages
@@ -40,6 +72,15 @@ const url = new URL(pagePath(lang, page), Astro.site);
       .map((language) => (
         <meta property="og:locale:alternate" content={locales[language]} />
       ))}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {structuredData && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")}
+      />
+    )}
   </head>
   <body>
     <header>
