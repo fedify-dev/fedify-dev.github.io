@@ -57,9 +57,9 @@ export const projects = [
     id: "feder",
     name: { en: "Feder", ko: "Feder", ja: "Feder" },
     description: {
-      en: "A Rust framework for embedding an ActivityPub server in an application. It keeps the portable protocol core separate from platform-specific runtimes.",
-      ko: "애플리케이션 안에 ActivityPub 서버를 넣을 수 있도록 만든 Rust 프레임워크입니다. 공통 프로토콜 코드와 플랫폼별 실행 환경을 나누어 구성합니다.",
-      ja: "アプリケーションにActivityPubサーバーを組み込むためのRustフレームワークです。複数の環境で使えるプロトコルのコードと、プラットフォームごとのランタイムを分けています。",
+      en: "A Rust framework for ActivityPub servers, designed with resource-constrained embedded devices in mind. It keeps the portable protocol core separate from platform-specific runtimes.",
+      ko: "시스템 자원이 제한된 임베디드 장비를 염두에 둔 Rust 기반 ActivityPub 서버 프레임워크입니다. 공통 프로토콜 코드와 플랫폼별 실행 환경을 나누어 구성합니다.",
+      ja: "リソースの限られた組み込み機器を想定したRust製のActivityPubサーバーフレームワークです。複数の環境で使えるプロトコルのコードと、プラットフォームごとのランタイムを分けています。",
     },
     donation: "feder",
     license: "AGPL-3.0",
